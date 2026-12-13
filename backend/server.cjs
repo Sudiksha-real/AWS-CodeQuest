@@ -16,6 +16,7 @@ const PORT = process.env.PORT || 3000;
 
 const BASE_URL =
     process.env.PUBLIC_BASE_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
     "http://localhost:5173";
 
 app.use(cors({

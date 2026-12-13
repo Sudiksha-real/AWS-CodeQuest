@@ -1,17 +1,18 @@
-
 const crypto = require("node:crypto");
 const fs = require("node:fs");
-
-// Load cryptographic keys
 const path = require("node:path");
 
-const privateKey = fs.readFileSync(
-    path.join(__dirname, "private.pem")
-);
+// Load private key from environment or local file
 
-const publicKey = fs.readFileSync(
-    path.join(__dirname, "public.pem")
-);
+const privateKey = process.env.RSA_PRIVATE_KEY
+    ? Buffer.from(process.env.RSA_PRIVATE_KEY, "base64")
+    : fs.readFileSync(
+        path.join(__dirname, "private.pem")
+    );
+
+// Derive public key from private key
+
+const publicKey = crypto.createPublicKey(privateKey);
 
 const options = {
     padding: crypto.constants.RSA_PKCS1_PSS_PADDING,
@@ -19,6 +20,7 @@ const options = {
 };
 
 // Digitally sign a certificate
+
 function signCertificate(pdfBytes) {
     return crypto.sign("sha256", pdfBytes, {
         key: privateKey,
@@ -27,6 +29,7 @@ function signCertificate(pdfBytes) {
 }
 
 // Verify a certificate's signature
+
 function verifySignature(pdfBytes, signature) {
     return crypto.verify("sha256", pdfBytes, {
         key: publicKey,
