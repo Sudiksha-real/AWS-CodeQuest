@@ -1,0 +1,37 @@
+{
+  "name": "codequest",
+  "version": "1.0.0",
+  "description": "Under development.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sudiksha-real/AWS-CodeQuest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Sudiksha-real/AWS-CodeQuest/issues"
+  },
+  "homepage": "https://github.com/Sudiksha-real/AWS-CodeQuest#readme",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "html5-qrcode": "^2.3.9",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "typed.js": "^3.0.0"
+  }
+}

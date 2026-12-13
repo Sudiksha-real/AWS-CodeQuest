@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CertiShield | Verification Portal</title>
+
+    <link rel="stylesheet" href="./verify.css">
+</head>
+
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <header class="navbar">
+        <a href="./index.html" class="logo">
+            CertiShield.
+        </a>
+
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./verify.html">Verify</a>
+        </nav>
+    </header>
+
+    <main class="verification-container">
+
+        <div class="portal-heading">
+
+            <span class="tagline">
+                DIGITAL CREDENTIAL VERIFICATION
+            </span>
+
+            <h1>Verify with Confidence.</h1>
+
+            <p>
+                Validate authenticity. Detect alterations.
+                Establish digital trust.
+            </p>
+
+        </div>
+
+        <section class="verification-card">
+
+            <div class="verification-tabs">
+
+                <button class="tab active"
+                    data-method="upload">
+                    Upload PDF
+                </button>
+
+                <button class="tab"
+                    data-method="qr">
+                    Scan QR
+                </button>
+
+                <button class="tab"
+                    data-method="id">
+                    Certificate ID
+                </button>
+
+            </div>
+
+            <!-- PDF VERIFICATION -->
+
+            <div class="method-panel" id="upload">
+
+                <div class="upload-area" id="drop-zone">
+
+                    <div class="upload-icon">⇧</div>
+
+                    <h2>Upload your certificate</h2>
+
+                    <p>Drag and drop your PDF here</p>
+
+                    <input type="file"
+                        id="certificate-file"
+                        accept=".pdf,application/pdf"
+                        hidden>
+
+                    <button id="browse-btn">
+                        Browse Files
+                    </button>
+
+                    <p id="file-name">
+                        No file selected
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- QR VERIFICATION -->
+            <!-- QR VERIFICATION -->
+
+<div class="method-panel" id="qr" hidden>
+
+    <h2>Scan Certificate QR</h2>
+
+    <p>
+        Scan your certificate to discover its digital identity.
+    </p>
+
+    <div class="scanner-frame">
+
+        <div id="qr-reader"></div>
+
+        <div class="scanner-corner top-left"></div>
+        <div class="scanner-corner top-right"></div>
+        <div class="scanner-corner bottom-left"></div>
+        <div class="scanner-corner bottom-right"></div>
+
+    </div>
+
+    <div class="scanner-buttons">
+
+        <button id="scan-btn">
+            Start Camera
+        </button>
+
+        <button id="stop-scan-btn" hidden>
+            Stop Camera
+        </button>
+
+        <button id="qr-upload-btn">
+            Upload QR Image
+        </button>
+
+    </div>
+
+    <input type="file"
+        id="qr-image"
+        accept="image/*"
+        hidden>
+
+    <p id="qr-status">
+        Scanner ready
+    </p>
+
+</div>
+            <div class="method-panel" id="qr" hidden>
+
+                <h2>Scan Certificate QR</h2>
+
+                <p>
+                    Scan the QR code embedded
+                    in your secured certificate.
+                </p>
+
+                <video id="qr-camera"
+                    autoplay playsinline hidden>
+                </video>
+
+                <button id="scan-btn">
+                    Start Scanner
+                </button>
+
+            </div>
+
+            <!-- ID VERIFICATION -->
+
+            <div class="method-panel" id="id" hidden>
+
+                <h2>Enter Certificate ID</h2>
+
+                <input type="text"
+                    id="certificate-id"
+                    placeholder="Enter your certificate ID">
+
+            </div>
+
+            <button id="verify-certificate-btn">
+                Verify Certificate
+            </button>
+
+            <div id="verification-result"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </section>
+
+        <footer>
+            SHA-256 · Digital Signatures · Secure Verification
+        </footer>
+
+    </main>
+
+    <script type="module" src="./verify.js"></script>
+
+</body>
+</html>

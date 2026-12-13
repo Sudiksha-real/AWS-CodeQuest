@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CertiShield | Institution Dashboard</title>
+
+    <link rel="stylesheet" href="./dashboard.css">
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="./index.html" class="logo">
+            CertiShield.
+        </a>
+
+        <p class="workspace-label">
+            INSTITUTION WORKSPACE
+        </p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="active">
+                <i class="bx bx-grid-alt"></i>
+                Dashboard
+            </a>
+
+            <a href="#secure-section">
+                <i class="bx bx-shield-plus"></i>
+                Secure Certificate
+            </a>
+
+            <a href="#certificate-history">
+                <i class="bx bx-folder"></i>
+                Certificates
+            </a>
+
+            <a href="./verify.html">
+                <i class="bx bx-qr-scan"></i>
+                Verify Certificate
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="security-label">
+                <i class="bx bx-shield-quarter"></i>
+                Credential Security
+            </div>
+
+            <a href="./login.html" id="exit-btn">
+                <i class="bx bx-log-out"></i>
+                Exit Preview
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dashboard">
+
+        <header class="topbar">
+
+            <div>
+                <p class="small-label">
+                    INSTITUTION CONTROL CENTER
+                </p>
+
+                <h2>Credential Dashboard</h2>
+            </div>
+
+            <div class="profile">
+
+                <i class="bx bx-user-circle"></i>
+
+                <div>
+                    <h4>Institution Admin</h4>
+                    <p>Development Preview</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview">
+
+            <div class="welcome">
+
+                <span class="tagline">
+                    DIGITAL TRUST INFRASTRUCTURE
+                </span>
+
+                <h1>
+                    Secure credentials.
+                    <span>Build trust.</span>
+                </h1>
+
+                <p>
+                    Manage and protect your institution's
+                    digital certificates from one workspace.
+                </p>
+
+            </div>
+
+
+            <!-- STATISTICS CARDS -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <i class="bx bx-file"></i>
+
+                    <p>Total Certificates</p>
+
+                    <h2 id="total-count">0</h2>
+
+                    <span>Registered credentials</span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <i class="bx bx-shield-check"></i>
+
+                    <p>Secured Certificates</p>
+
+                    <h2 id="secured-count">0</h2>
+
+                    <span>Digitally secured</span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <i class="bx bx-shield-x"></i>
+
+                    <p>Revoked Certificates</p>
+
+                    <h2 id="revoked-count">0</h2>
+
+                    <span>Inactive credentials</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CERTIFICATE SECURITY SECTION -->
+
+        <section class="glass-card" id="secure-section">
+
+            <div class="section-heading">
+
+                <i class="bx bx-shield-plus"></i>
+
+                <div>
+
+                    <h2>Secure a Certificate</h2>
+
+                    <p>
+                        Upload an existing PDF and prepare
+                        it for digital authentication.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="certificate-form">
+
+                <!-- PDF UPLOAD -->
+
+                <div class="upload-area" id="drop-zone">
+
+                    <i class="bx bx-cloud-upload"></i>
+
+                    <h3>Upload Certificate PDF</h3>
+
+                    <p>Drag and drop your certificate here</p>
+
+                    <input type="file"
+                        id="certificate-file"
+                        accept=".pdf,application/pdf"
+                        hidden>
+
+                    <button type="button" id="browse-btn">
+                        Browse Files
+                    </button>
+
+                    <p id="file-name">
+                        No file selected
+                    </p>
+
+                </div>
+
+
+                <!-- CERTIFICATE DETAILS -->
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+
+                        <label for="student-name">
+                            Student Name
+                        </label>
+
+                        <input type="text"
+                            id="student-name"
+                            placeholder="Enter full name"
+                            required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="institution-name">
+                            Institution Name
+                        </label>
+
+                        <input type="text"
+                            id="institution-name"
+                            placeholder="Enter institution name"
+                            required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="course-name">
+                            Course / Qualification
+                        </label>
+
+                        <input type="text"
+                            id="course-name"
+                            placeholder="Enter qualification"
+                            required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="issue-date">
+                            Issue Date
+                        </label>
+
+                        <input type="date"
+                            id="issue-date"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" id="secure-btn">
+
+                    <i class="bx bx-shield-check"></i>
+
+                    Secure Certificate
+
+                </button>
+
+                <div id="secure-result"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <button type="button"
+                    id="download-btn"
+                    hidden>
+
+                    <i class="bx bx-download"></i>
+
+                    Download Certificate
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CERTIFICATE HISTORY -->
+
+        <section class="glass-card" id="certificate-history">
+
+            <div class="section-heading">
+
+                <i class="bx bx-history"></i>
+
+                <div>
+
+                    <h2>Certificate History</h2>
+
+                    <p>
+                        Manage your registered certificates.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Certificate ID</th>
+                            <th>Student</th>
+                            <th>Qualification</th>
+                            <th>Issue Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="certificate-list">
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="empty-state">
+
+                                No certificates registered yet.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            CertiShield · Digital Credential Security
+
+        </footer>
+
+    </main>
+
+    <script type="module" src="./dashboard.js"></script>
+
+</body>
+
+</html>

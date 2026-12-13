@@ -4,3 +4,9 @@ node_modules/
 !.env.example
 .aws/
 dist/
+*.pem
+backend/data/
+response.json
+*.pdf
+test-qr.png
+valid-qr.png

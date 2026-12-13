@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CertiShield | Institution Portal</title>
+
+    <link rel="stylesheet" href="./login.css">
+</head>
+
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <header class="navbar">
+
+        <a href="./index.html" class="logo">
+            CertiShield.
+        </a>
+
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./verify.html">Verify Certificate</a>
+        </nav>
+
+    </header>
+
+    <main class="login-container">
+
+        <!-- LEFT SECTION -->
+
+        <section class="intro-section">
+
+            <div id="shield-container">
+
+                <svg viewBox="0 0 200 200"
+                    class="security-shield">
+
+                    <circle cx="100" cy="100" r="90"
+                        class="orbit" />
+
+                    <circle cx="100" cy="100" r="75"
+                        class="inner-orbit" />
+
+                    <path
+                        d="M100 30 L155 50 V100
+                        Q150 145 100 170
+                        Q50 145 45 100 V50 Z"
+                        class="shield-body" />
+
+                    <path
+                        d="M75 98 L94 117 L130 78"
+                        class="shield-check" />
+
+                </svg>
+
+            </div>
+
+            <span class="tagline">
+                INSTITUTIONAL ACCESS
+            </span>
+
+            <h1>
+                Protect credentials.
+                <br>
+                <span>Preserve trust.</span>
+            </h1>
+
+            <p>
+                Secure your institution's certificates
+                with cryptographic integrity, digital
+                signatures and instant verification.
+            </p>
+
+            <div class="security-features">
+
+                <span>SHA-256</span>
+                <span>Digital Signatures</span>
+                <span>QR Verification</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SECTION -->
+
+        <section class="login-card">
+
+            <span class="card-tag">
+                AUTHORIZED PERSONNEL
+            </span>
+
+            <h2>Welcome back.</h2>
+
+            <p class="subtitle">
+                Sign in to your institution workspace.
+            </p>
+
+            <form id="login-form">
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Institutional Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="admin@institution.edu"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="toggle-password">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" id="login-btn">
+                    Secure Sign In →
+                </button>
+
+                <div id="login-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+            </form>
+           
+            <div class="card-footer">
+                Restricted to authorized institutions.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./login.js"></script>
+
+</body>
+
+</html>
